@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ODB (One Day Before) PSAS IPAS Kelas 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --primary-dark: #EE5253;
+            --secondary: #4ECDC4;
+            --secondary-dark: #10AC84;
+            --accent: #FFE66D;
+            --accent-dark: #FECA57;
+            --purple: #A29BFE;
+            --blue: #54A0FF;
+            --bg-light: #F7F9FC;
+            --text-dark: #2D3436;
+            --text-muted: #636E72;
+            --font-size-base: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #74EBD5 0%, #9FACE6 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Floating Decorative Shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.25;
+            animation: float 8s infinite ease-in-out;
+        }
+        .shape-1 { width: 120px; height: 120px; background: #FF6B6B; top: 10%; left: 5%; }
+        .shape-2 { width: 180px; height: 180px; background: #FFE66D; bottom: 10%; right: 8%; animation-delay: 2s; }
+        .shape-3 { width: 90px; height: 90px; background: #4ECDC4; top: 60%; left: 12%; animation-delay: 4s; }
+        .shape-4 { width: 140px; height: 140px; background: #FF9FF3; top: 15%; right: 15%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Containers */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            padding: 32px;
+            border: 4px solid #FFF;
+            transition: all 0.3s ease;
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+        }
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+        }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 6px 0 var(--primary-dark); }
+        .btn-primary:hover { background: #ff5252; }
+        .btn-secondary { background: var(--secondary); color: white; box-shadow: 0 6px 0 var(--secondary-dark); }
+        .btn-secondary:hover { background: #38ada9; }
+        .btn-accent { background: var(--accent); color: var(--text-dark); box-shadow: 0 6px 0 var(--accent-dark); }
+        .btn-blue { background: var(--blue); color: white; box-shadow: 0 6px 0 #2e86de; }
+        .btn-sm { padding: 8px 14px; font-size: 0.9rem; border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,0.15); }
+
+        /* Login Screen */
+        #login-screen {
+            text-align: center;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .badge-odb {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--text-dark);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(254, 202, 87, 0.4);
+        }
+        .login-title {
+            font-size: 2.3rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1.2;
+            text-shadow: 2px 2px 0 #FFE66D;
+        }
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+        .input-group {
+            margin-bottom: 22px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 18px;
+            border: 3px solid #DFE6E9;
+            font-size: 1.15rem;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input:focus {
+            border-color: var(--secondary);
+        }
+        .info-rules {
+            background: #FFF9DB;
+            border: 2px dashed #FECA57;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: left;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        .info-rules li {
+            margin-left: 20px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        /* Hidden Admin Trigger */
+        .secret-admin-trigger {
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .secret-admin-trigger:hover {
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        /* Quiz Header & Controls */
+        #quiz-screen { display: none; }
+        .quiz-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 14px 22px;
+            border-radius: 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .student-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #E8F8F5;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            color: var(--secondary-dark);
+        }
+        .toolbar-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .timer-box {
+            background: #FFF0F0;
+            color: var(--primary);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            border: 2px solid #FFD1D1;
+        }
+
+        /* Collapsible Mini Navigation */
+        .nav-drawer {
+            background: white;
+            border-radius: 20px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .nav-drawer.collapsed {
+            display: none;
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .nav-item {
+            height: 34px;
+            border-radius: 10px;
+            border: 2px solid #DFE6E9;
+            background: #F8F9FA;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+        .nav-item:hover { border-color: var(--blue); }
+        .nav-item.active {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+            transform: scale(1.08);
+        }
+        .nav-item.answered {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary-dark);
+        }
+        .nav-item.active.answered {
+            background: var(--primary);
+            border-color: var(--primary-dark);
+        }
+
+        /* Question Area - Maximized */
+        .question-card {
+            min-height: 440px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 2px dashed #ECEFF1;
+            padding-bottom: 12px;
+        }
+        .q-number-badge {
+            background: var(--purple);
+            color: white;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+        }
+        .q-type-badge {
+            background: #E3F2FD;
+            color: #1976D2;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        /* Stimulus Image - Maximized & Clean (No filename text shown) */
+        .stimulus-image-wrapper {
+            width: 100%;
+            text-align: center;
+            margin: 12px 0 20px 0;
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 10px;
+            border: 3px solid #F1F2F6;
+        }
+        .stimulus-image-wrapper img {
+            max-width: 100%;
+            width: auto;
+            max-height: 380px;
+            min-height: 220px;
+            object-fit: contain;
+            border-radius: 14px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .question-text {
+            font-size: var(--font-size-base);
+            line-height: 1.65;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: var(--text-dark);
+            white-space: pre-line;
+        }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 16px 20px;
+            background: #F8F9FA;
+            border: 3px solid #E9ECEF;
+            border-radius: 18px;
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: 700;
+            color: var(--text-dark);
+            transition: all 0.15s;
+        }
+        .option-btn:hover {
+            background: #E3F2FD;
+            border-color: var(--blue);
+            transform: translateX(4px);
+        }
+        .option-btn.selected {
+            background: #E8F8F5;
+            border-color: var(--secondary-dark);
+            box-shadow: 0 4px 12px rgba(16, 172, 132, 0.2);
+        }
+        .option-letter {
+            min-width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: white;
+            border: 2px solid #CED4DA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .option-btn.selected .option-letter {
+            background: var(--secondary-dark);
+            color: white;
+            border-color: var(--secondary-dark);
+        }
+
+        /* Essay Input */
+        .essay-box {
+            width: 100%;
+            min-height: 150px;
+            padding: 18px;
+            border-radius: 18px;
+            border: 3px solid #DFE6E9;
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+        .essay-box:focus {
+            border-color: var(--secondary);
+        }
+
+        .q-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 2px dashed #ECEFF1;
+        }
+
+        /* Result Screen */
+        #result-screen { display: none; }
+        .score-banner {
+            text-align: center;
+            padding: 28px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+        }
+        .score-banner.passed {
+            background: linear-gradient(135deg, #D4FC79 0%, #96E6A1 100%);
+            border: 4px solid #2ECC71;
+        }
+        .score-banner.failed {
+            background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 100%);
+            border: 4px solid #FF6B6B;
+        }
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: white;
+            margin: 14px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        .score-val {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        /* Certificate Styling */
+        #certificate-wrapper {
+            margin: 20px auto;
+            max-width: 800px;
+            overflow-x: auto;
+        }
+        #certificate-box {
+            width: 760px;
+            height: 520px;
+            margin: 0 auto;
+            background: #FFFDF7;
+            border: 14px solid #4ECDC4;
+            outline: 6px dashed #FF6B6B;
+            outline-offset: -10px;
+            border-radius: 24px;
+            padding: 36px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .cert-header {
+            color: var(--primary);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+        .cert-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.1rem;
+            color: #1976D2;
+            border-bottom: 3px solid #FECA57;
+            display: inline-block;
+            padding: 4px 32px;
+            margin: 8px 0;
+        }
+
+        /* Remediation / Hint Cards */
+        .hint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .hint-card {
+            background: #FFF9F9;
+            border-left: 6px solid var(--primary);
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .hint-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+        .hint-card p {
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        /* Admin Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 24px;
+            max-width: 820px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .admin-section {
+            background: #F8F9FA;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 2px solid #E9ECEF;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .preview-item {
+            background: white;
+            border: 2px solid #DFE6E9;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+        }
+        .preview-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            background: #F1F2F6;
+            border-radius: 8px;
+            margin-bottom: 6px;
+        }
+        .code-snippet {
+            background: #2D3436;
+            color: #55EFC4;
+            padding: 12px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre;
+            margin-top: 8px;
+        }
+        table.log-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        table.log-table th, table.log-table td {
+            border: 1px solid #DFE6E9;
+            padding: 8px;
+            text-align: left;
+        }
+        table.log-table th { background: #E3F2FD; }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decorative Elements -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- Backsound Audio Element (File: backsound_odb.mp3) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="backsound_odb.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="app-container">
+
+        <!-- ==================== 1. LOGIN SCREEN ==================== -->
+        <div id="login-screen" class="card">
+            <div class="badge-odb">
+                <span class="secret-admin-trigger" id="secret-trigger" title="ODB PSAS">🌟</span> PERSIAPAN PSAS GASAL 2026/2027
+            </div>
+            <h1 class="login-title">ODB (One Day Before)<br>PSAS IPAS Kelas 3</h1>
+            <p class="login-subtitle">Belajar Seru, Ceria, dan Siap Meraih Nilai Terbaik!</p>
+
+            <div class="input-group">
+                <label for="student-name">✍️ Tulis Nama Lengkap Kamu:</label>
+                <input type="text" id="student-name" placeholder="Contoh: Arka Pratama" autocomplete="off">
+            </div>
+
+            <div class="info-rules">
+                <strong>📌 Petunjuk Mengerjakan:</strong>
+                <ul>
+                    <li>Jumlah soal: <strong>30 Pilihan Ganda</strong> & <strong>5 Uraian</strong>.</li>
+                    <li>Target nilai kelulusan adalah <strong>90</strong>.</li>
+                    <li>Jika nilai &ge; 90, kamu bisa mengunduh <strong>Sertifikat Kelulusan</strong>!</li>
+                    <li>Jika nilai &lt; 90, kamu akan mendapat petunjuk belajar dan wajib mengulang hingga tuntas.</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; font-size: 1.25rem;" onclick="startExam()">
+                🚀 Mulai Berlatih Sekarang!
+            </button>
+        </div>
+
+        <!-- ==================== 2. QUIZ SCREEN ==================== -->
+        <div id="quiz-screen">
+            <!-- Top Bar -->
+            <div class="quiz-topbar">
+                <div class="student-pill">
+                    <span>👦👧</span>
+                    <span id="display-student-name">Siswa</span>
+                </div>
+
+                <div class="toolbar-controls">
+                    <button class="btn btn-sm btn-accent" onclick="changeFontSize(-2)" title="Perkecil Huruf">A-</button>
+                    <button class="btn btn-sm btn-accent" onclick="changeFontSize(2)" title="Perbesar Huruf">A+</button>
+                    <button class="btn btn-sm btn-secondary" id="btn-music" onclick="toggleMusic()">🎵 Musik: ON</button>
+                    <button class="btn btn-sm btn-blue" id="btn-toggle-nav" onclick="toggleNav()">🔢 Navigasi Soal</button>
+                    <div class="timer-box">⏱️ <span id="timer-display">90:00</span></div>
+                </div>
+            </div>
+
+            <!-- Collapsible Mini Navigation -->
+            <div id="nav-drawer" class="nav-drawer collapsed">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:800; font-size:0.9rem; color:var(--text-muted);">Peta Nomor Soal (Klik untuk melompat):</span>
+                    <button class="btn btn-sm" style="background:#EEE; padding:4px 10px;" onclick="toggleNav()">✖ Tutup</button>
+                </div>
+                <div class="nav-grid" id="nav-grid"></div>
+            </div>
+
+            <!-- Main Maximized Question Card -->
+            <div class="card question-card">
+                <div>
+                    <div class="q-header">
+                        <span class="q-number-badge" id="q-number-label">Soal Nomor 1 dari 35</span>
+                        <span class="q-type-badge" id="q-type-label">Pilihan Ganda</span>
+                    </div>
+
+                    <!-- Stimulus Image (Maximized, NO filename shown) -->
+                    <div id="stimulus-container" class="stimulus-image-wrapper" style="display:none;">
+                        <img id="stimulus-img" src="" alt="Ilustrasi Soal">
+                    </div>
+
+                    <div class="question-text" id="question-text">Memuat soal...</div>
+
+                    <!-- Options Container (PG) -->
+                    <div class="options-list" id="options-container"></div>
+
+                    <!-- Essay Container (Uraian) -->
+                    <div id="essay-container" style="display:none;">
+                        <textarea id="essay-input" class="essay-box" placeholder="Tuliskan jawaban lengkapmu di sini dengan jelas..." oninput="saveEssayAnswer()"></textarea>
+                    </div>
+                </div>
+
+                <div class="q-footer">
+                    <button class="btn btn-blue" id="btn-prev" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+                    <button class="btn btn-secondary" id="btn-next" onclick="nextQuestion()">Selanjutnya ➡️</button>
+                    <button class="btn btn-primary" id="btn-finish" style="display:none;" onclick="submitExam()">🏁 Selesai & Kirim Jawaban</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 3. RESULT SCREEN ==================== -->
+        <div id="result-screen" class="card">
+            <div id="score-banner" class="score-banner">
+                <h2 id="result-headline" style="font-size: 1.9rem;">Hasil Latihan</h2>
+                <div class="score-circle">
+                    <span style="font-size:0.8rem; font-weight:800; color:var(--text-muted);">NILAI KAMU</span>
+                    <span class="score-val" id="final-score-text">0</span>
+                </div>
+                <p id="result-subtext" style="font-weight: 700; font-size: 1.1rem; max-width: 650px; margin: 0 auto;"></p>
+                <div id="sync-status" style="margin-top:10px; font-size:0.9rem; font-weight:800;"></div>
+            </div>
+
+            <!-- PASSED VIEW: Certificate + Remedial/Practice Menu -->
+            <div id="passed-section" style="display:none; text-align:center;">
+                <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                    <button class="btn btn-primary" onclick="downloadCertificate()">📥 Download Sertifikat Kelulusan</button>
+                    <button class="btn btn-secondary" onclick="showRemedialReview()">🛠️ Menu Perbaikan / Review Jawaban</button>
+                    <button class="btn btn-blue" onclick="retryExam()">🔄 Latihan Ulang</button>
+                </div>
+
+                <div id="certificate-wrapper">
+                    <div id="certificate-box">
+                        <div>
+                            <div style="font-size:2.4rem;">🏆🌟🎓</div>
+                            <div class="cert-header">SERTIFIKAT KELULUSAN</div>
+                            <div style="font-weight:800; color:#636E72; letter-spacing:2px;">ODB (ONE DAY BEFORE) PSAS IPAS KELAS 3</div>
+                        </div>
+                        <div>
+                            <p style="font-size:1.05rem; font-weight:700;">Diberikan dengan bangga kepada:</p>
+                            <div class="cert-name" id="cert-student-name">Nama Siswa</div>
+                            <p style="font-size:1rem; font-weight:600; max-width:560px; margin:8px auto;">
+                                Telah berhasil menyelesaikan latihan <strong>One Day Before PSAS IPAS Kelas 3</strong> dengan predikat <strong>SANGAT BAIK</strong> dan melampaui target kelulusan dengan nilai:
+                            </p>
+                            <div style="font-family:'Fredoka',sans-serif; font-size:2.2rem; color:#10AC84; font-weight:700;" id="cert-score-val">95</div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-end; padding:0 24px; font-size:0.9rem; font-weight:700; color:#636E72;">
+                            <div>Tahun Ajaran 2026/2027</div>
+                            <div id="cert-date">Tanggal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAILED VIEW: Mandatory Retry + Wrong Question Numbers & Clues (NO Answer Key) -->
+            <div id="failed-section" style="display:none;">
+                <div style="background:#FFF3CD; border:2px solid #FFEEBA; padding:16px; border-radius:16px; margin-bottom:18px; text-align:center;">
+                    <h3 style="color:#856404; margin-bottom:6px;">⚠️ Belum Mencapai Target Nilai 90 — Wajib Mengulang!</h3>
+                    <p style="font-weight:600; color:#856404;">Perhatikan nomor soal yang masih keliru beserta petunjuk di bawah ini, lalu klik tombol <strong>Ulangi Latihan</strong> di bawah.</p>
+                </div>
+
+                <h3 style="margin-bottom:10px; color:var(--primary);">🔍 Daftar Soal yang Perlu Diperbaiki & Petunjuk Belajar:</h3>
+                <div id="hint-container" class="hint-list"></div>
+
+                <div style="text-align:center; margin-top:26px;">
+                    <button class="btn btn-primary" style="font-size:1.2rem; padding:16px 36px;" onclick="retryExam()">
+                        🔄 Wajib Mengulang Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HIDDEN TEACHER / ADMIN PANEL MODAL ==================== -->
+    <div id="admin-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h2 style="color:var(--primary);">🔐 Panel Guru / Admin ODB IPAS Kelas 3</h2>
+                <button class="btn btn-sm btn-primary" onclick="closeAdminModal()">✖ Tutup</button>
+            </div>
+
+            <!-- Tab 1: Spreadsheet Integration -->
+            <div class="admin-section">
+                <h3>📊 1. Koneksi Google Spreadsheet (Monitoring Aktivitas & Jawaban Siswa)</h3>
+                <p style="font-size:0.9rem; margin:6px 0 10px;">Tempelkan URL Web App Google Apps Script di bawah ini agar seluruh aktivitas siswa (login, pindah soal, ganti jawaban, skor akhir, dan jawaban rinci) otomatis tersimpan ke Google Sheets.</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="gsheet-url-input" placeholder="https://script.google.com/macros/s/...../exec" style="flex:1; padding:10px; border-radius:10px; border:2px solid #CED4DA;">
+                    <button class="btn btn-sm btn-secondary" onclick="saveSheetUrl()">💾 Simpan URL</button>
+                </div>
+                <details style="margin-top:10px;">
+                    <summary style="cursor:pointer; font-weight:800; color:#1976D2;">📋 Lihat Kode Google Apps Script untuk Spreadsheet (Klik di sini)</summary>
+                    <div class="code-snippet">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var logSheet = ss.getSheetByName("Log_Aktivitas") || ss.insertSheet("Log_Aktivitas");
+  var ansSheet = ss.getSheetByName("Rekap_Jawaban") || ss.insertSheet("Rekap_Jawaban");
+  
+  if (logSheet.getLastRow() === 0) {
+    logSheet.appendRow(["Waktu", "Nama Siswa", "Jenis Aktivitas", "Detail"]);
+  }
+  if (ansSheet.getLastRow() === 0) {
+    ansSheet.appendRow(["Waktu", "Nama Siswa", "Skor PG", "Skor Uraian", "Nilai Akhir", "Status", "Soal Salah", "Detail Jawaban"]);
+  }
+
+  var data = JSON.parse(e.postData.contents);
+  if (data.type === "ACTIVITY") {
+    logSheet.appendRow([new Date(), data.studentName, data.action, data.detail]);
+  } else if (data.type === "SUBMISSION") {
+    ansSheet.appendRow([new Date(), data.studentName, data.pgScore, data.essayScore, data.finalScore, data.status, data.wrongNumbers, JSON.stringify(data.answers)]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({status: "success"})).setMimeType(ContentService.MimeType.JSON);
+}</div>
+                </details>
+            </div>
+
+            <!-- Tab 2: Asset Preview (Image Filenames & Backsound) -->
+            <div class="admin-section">
+                <h3>🖼️ 2. Load Preview File Gambar Stimulus & Backsound</h3>
+                <p style="font-size:0.9rem; margin:6px 0;">Letakkan file-file berikut di dalam <strong>folder yang sama</strong> dengan <code>index.html</code>:</p>
+                <ul style="font-size:0.9rem; margin-left:20px; margin-bottom:10px;">
+                    <li><strong>Backsound Musik:</strong> <code>backsound_odb.mp3</code></li>
+                    <li><strong>Gambar Stimulus Soal (7 File):</strong> <code>gambar_soal_1.png</code>, <code>gambar_soal_2.png</code>, <code>gambar_soal_3.png</code>, <code>gambar_soal_11.png</code>, <code>gambar_soal_21.png</code>, <code>gambar_soal_24.png</code>, <code>gambar_soal_25.png</code></li>
+                </ul>
+                <div class="preview-grid" id="admin-image-preview"></div>
+            </div>
+
+            <!-- Tab 3: Local Activity Monitor -->
+            <div class="admin-section">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>🕵️ 3. Log Aktivitas Siswa (Lokal & Terkirim)</h3>
+                    <button class="btn btn-sm btn-blue" onclick="exportLogsCSV()">📥 Export CSV</button>
+                </div>
+                <div style="max-height:200px; overflow-y:auto;">
+                    <table class="log-table">
+                        <thead>
+                            <tr><th>Waktu</th><th>Siswa</th><th>Aktivitas</th><th>Detail</th></tr>
+                        </thead>
+                        <tbody id="admin-log-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATABASE SOAL LENGKAP (SESUAI NASKAH SOAL IPAS KELAS 3 - 30 PG & 5 URAIAN)
+        //    - Nomor soal urut 1 - 35 (TIDAK TERACAK)
+        //    - Pilihan jawaban PG akan diacak secara otomatis saat dimulai
+        //    - Petunjuk salah disusun khusus agar TIDAK membocorkan kunci jawaban
+        // =========================================================================
+        const QUESTIONS_DB = [
+            {
+                id: 1,
+                type: "PG",
+                image: "gambar_soal_1.png",
+                text: "Perhatikan gambar tanaman bunga hias di atas! Indra yang digunakan untuk mengamati warna merah pada kelopak bunga tersebut adalah ....",
+                options: [
+                    { id: "A", text: "mata" },
+                    { id: "B", text: "hidung" },
+                    { id: "C", text: "telinga" },
+                    { id: "D", text: "kulit" }
+                ],
+                correctId: "A",
+                wrongExplanation: "Pilihanmu belum sesuai dengan fungsi indra penglihatan.",
+                hint: "Coba ingat kembali bagian tubuh di wajah yang kita gunakan untuk melihat warna, bentuk, dan cahaya benda di sekitar kita!"
+            },
+            {
+                id: 2,
+                type: "PG",
+                image: "gambar_soal_2.png",
+                text: "Ibu sedang memasak sayur sop di dapur. Sebelum dihidangkan di meja makan, Ibu meminta Dara mencicipi kuah sayur sop tersebut menggunakan sendok untuk mengetahui apakah rasanya sudah pas atau masih kurang garam.\n\nBagian tubuh Dara yang berperan utama sebagai indra pengecap untuk merasakan cita rasa asin atau gurih pada kuah masakan Ibu adalah ....",
+                options: [
+                    { id: "A", text: "gigi" },
+                    { id: "B", text: "bibir" },
+                    { id: "C", text: "lidah" },
+                    { id: "D", text: "hidung" }
+                ],
+                correctId: "C",
+                wrongExplanation: "Bagian tubuh yang kamu pilih bukan merupakan organ utama pengecap rasa.",
+                hint: "Perhatikan organ di dalam rongga mulut yang memiliki bintil-bintil kecil untuk mengenali rasa manis, asin, asam, dan pahit!"
+            },
+            {
+                id: 3,
+                type: "PG",
+                image: "gambar_soal_3.png",
+                text: "Perhatikan daftar kegiatan yang dilakukan oleh Banu berikut ini!\n1. Membedakan permukaan batu yang kasar dan kertas yang halus.\n2. Merasakan dinginnya air es dan hangatnya air mandi.\n\nGambar organ pancaindra yang berperan utama saat Banu melakukan kedua kegiatan tersebut ditunjukkan oleh huruf ....",
+                options: [
+                    { id: "A", text: "(Gambar mata)" },
+                    { id: "B", text: "(Gambar telinga)" },
+                    { id: "C", text: "(Gambar tangan/kulit)" },
+                    { id: "D", text: "(Gambar hidung)" }
+                ],
+                correctId: "C",
+                wrongExplanation: "Organ tersebut bukan berfungsi untuk merasakan suhu panas/dingin maupun tekstur kasar/halus.",
+                hint: "Ingatlah indra peraba yang menyelimuti seluruh permukaan tubuh kita sehingga bisa merasakan panas, dingin, kasar, dan halus!"
+            },
+            {
+                id: 4,
+                type: "PG",
+                image: null,
+                text: "Pada sore hari, Budi sedang bermain bola bersama teman-temannya di lapangan desa. Tiba-tiba angin bertiup cukup kencang sehingga menerbangkan debu di sekitar lapangan. Secara refleks, mata Budi langsung menutup agar matanya tidak kelilipan.\n\nBagian pelindung mata Budi yang menutup secara refleks untuk melindungi bola mata dari debu adalah ....",
+                options: [
+                    { id: "A", text: "bola mata" },
+                    { id: "B", text: "kelopak mata" },
+                    { id: "C", text: "lipatan mata" },
+                    { id: "D", text: "sudut mata" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Bagian yang kamu pilih bukanlah bagian kulit tipis yang bergerak membuka dan menutup mata.",
+                hint: "Coba kedipkan matamu sekarang! Bagian kulit luar mata yang bergerak membuka dan menutup untuk melindungi mata disebut apa?"
+            },
+            {
+                id: 5,
+                type: "PG",
+                image: null,
+                text: "Telinga memiliki bagian luar berupa daun telinga yang berlekuk dan bagian dalam berupa lubang telinga. Di dalam lubang telinga tersebut terdapat rambut-rambut halus yang sangat bermanfaat bagi kesehatan indra pendengaran kita.\n\nFungsi utama rambut halus yang terdapat di dalam lubang telinga adalah untuk ....",
+                options: [
+                    { id: "A", text: "menangkap gelombang bunyi dari luar" },
+                    { id: "B", text: "menyaring debu dan kotoran agar tidak masuk" },
+                    { id: "C", text: "menghasilkan cairan pembersih di dalam telinga" },
+                    { id: "D", text: "mengatur keseimbangan tubuh saat berjalan" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Fungsi tersebut dilakukan oleh bagian telinga yang lain, bukan oleh rambut halus di lubang telinga.",
+                hint: "Bayangkan fungsi saringan di pintu masuk! Rambut halus di lubang telinga bekerja menjaga bagian dalam telinga agar tetap bersih dari partikel udara luar."
+            },
+            {
+                id: 6,
+                type: "PG",
+                image: null,
+                text: "Indra pendengaran sangat penting membantu kita mendengar suara guru saat belajar maupun suara kendaraan saat menyeberang jalan. Oleh karena itu, kesehatan telinga harus selalu dirawat dengan baik setiap hari.\n\nTindakan berikut ini yang merupakan cara tepat untuk merawat kesehatan telinga adalah ....",
+                options: [
+                    { id: "A", text: "mendengarkan musik melalui earphone dengan suara sangat keras" },
+                    { id: "B", text: "membersihkan lubang telinga bagian dalam menggunakan benda tajam" },
+                    { id: "C", text: "membersihkan daun telinga secara rutin dengan kain bersih yang lembut" },
+                    { id: "D", text: "membiarkan air masuk ke dalam lubang telinga setelah selesai berenang" }
+                ],
+                correctId: "C",
+                wrongExplanation: "Tindakan yang kamu pilih justru dapat melukai atau merusak kesehatan telinga.",
+                hint: "Pilihlah kebiasaan yang aman, lembut, dan hanya membersihkan bagian luar telinga tanpa memasukkan benda berbahaya ke dalam lubang telinga."
+            },
+            {
+                id: 7,
+                type: "PG",
+                image: null,
+                text: "Pada siang hari, cuaca di sekitar sekolah di daerah Sleman terasa sangat terik dan panas. Saat jam istirahat tiba, Mia dan teman-temannya ingin bermain di halaman sekolah yang terbuka.\n\nTindakan yang paling tepat dilakukan Mia untuk melindungi kulitnya dari sengatan sinar matahari yang terik adalah ....",
+                options: [
+                    { id: "A", text: "memakai topi atau berteduh di bawah pohon yang rindang" },
+                    { id: "B", text: "berlari-lari di tengah lapangan tanpa memakai alas kaki" },
+                    { id: "C", text: "menggosok kulit lengan dengan handuk kering berulang kali" },
+                    { id: "D", text: "memakai jaket tebal berbahan wol saat cuaca sangat terik" }
+                ],
+                correctId: "A",
+                wrongExplanation: "Tindakan tersebut tidak efektif atau kurang nyaman dilakukan saat cuaca siang yang terik.",
+                hint: "Pikirkan cara sederhana untuk menghalangi cahaya matahari langsung mengenai kulit kepala dan tubuh saat berada di luar ruangan."
+            },
+            {
+                id: 8,
+                type: "PG",
+                image: null,
+                text: "Di sebuah rumah yang asri di Yogyakarta, tinggal Rina bersama Ayah, Ibu, dan adik laki-lakinya yang bernama Dani. Pada akhir pekan, Kakek dan Nenek datang berkunjung untuk makan malam bersama mereka.\n\nBerdasarkan bacaan di atas, yang termasuk anggota keluarga inti Rina adalah ....",
+                options: [
+                    { id: "A", text: "Ayah, Ibu, Kakek, dan Nenek" },
+                    { id: "B", text: "Ayah, Ibu, Rina, dan adik Dani" },
+                    { id: "C", text: "Kakek, Nenek, Rina, dan adik Dani" },
+                    { id: "D", text: "Ayah, Kakek, Nenek, dan adik Dani" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Kakek dan nenek termasuk anggota keluarga besar, bukan keluarga inti.",
+                hint: "Ingat kembali konsep keluarga inti! Keluarga inti hanya terdiri dari orang tua (ayah dan ibu) beserta anak-anaknya."
+            },
+            {
+                id: 9,
+                type: "PG",
+                image: null,
+                text: "Perhatikan daftar kegiatan yang dilakukan di rumah Aga berikut ini!\n1. Berkumpul dan bermaaf-maafan bersama keluarga besar setiap Hari Raya.\n2. Menyapu halaman rumah sendiri saat melihat daun kering berserakan.\n3. Berdoa bersama sebelum makan malam dan memakai pakaian adat saat acara keluarga.\n\nNomor kegiatan yang menunjukkan contoh kebiasaan atau tradisi dalam keluarga adalah ....",
+                options: [
+                    { id: "A", text: "(1) dan (2)" },
+                    { id: "B", text: "(1) dan (3)" },
+                    { id: "C", text: "(2) dan (3)" },
+                    { id: "D", text: "(1), (2), dan (3)" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Menyapu halaman sendiri adalah tugas kebersihan rutin, bukan tradisi turun-temurun keluarga.",
+                hint: "Tradisi keluarga adalah kebiasaan baik atau perayaan yang dilakukan bersama-sama secara rutin dan diwariskan dalam keluarga."
+            },
+            {
+                id: 10,
+                type: "PG",
+                image: null,
+                text: "Ibu guru menugaskan siswa kelas III untuk mencari tahu asal-usul daerah keluarga serta peristiwa penting yang pernah dialami keluarga pada masa lalu.\n\nCara yang paling tepat dilakukan siswa untuk mengetahui cerita sejarah keluarganya adalah ....",
+                options: [
+                    { id: "A", text: "menebak-nebak asal daerah keluarga dari warna baju" },
+                    { id: "B", text: "bertanya atau mewawancarai orang tua, kakek, atau nenek" },
+                    { id: "C", text: "membaca buku dongeng hewan di perpustakaan sekolah" },
+                    { id: "D", text: "melihat ramalan cuaca di televisi bersama teman sebangku" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Cara tersebut tidak memberikan informasi nyata tentang peristiwa masa lalu keluargamu.",
+                hint: "Siapakah anggota keluarga yang sudah hidup lebih dulu dan mengalami langsung peristiwa masa lalu di keluargamu?"
+            },
+            {
+                id: 11,
+                type: "PG",
+                image: "gambar_soal_11.png",
+                text: "Perhatikan kedua gambar di atas! Perubahan benda dari masa lalu ke masa sekarang tersebut terjadi pada bidang ....",
+                options: [
+                    { id: "A", text: "transportasi" },
+                    { id: "B", text: "komunikasi" },
+                    { id: "C", text: "pertanian" },
+                    { id: "D", text: "pakaian" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Surat dan ponsel pintar bukan alat untuk berpindah tempat atau mengolah sawah.",
+                hint: "Amati fungsi surat dan ponsel pintar pada gambar! Kedua benda itu digunakan manusia untuk berkirim pesan atau bertukar kabar."
+            },
+            {
+                id: 12,
+                type: "PG",
+                image: null,
+                text: "Pada zaman dahulu, jalanan desa pada malam hari hanya diterangi oleh obor bambu atau lampu minyak yang cahayanya redup. Pada masa sekarang, jalanan di desa maupun di kota sudah dilengkapi tiang lampu jalan listrik yang terang benderang.\n\nPerbandingan kondisi penerangan jalan pada masa lalu dan masa sekarang tersebut merupakan contoh fenomena ....",
+                options: [
+                    { id: "A", text: "pelestarian tradisi leluhur" },
+                    { id: "B", text: "perubahan sosial budaya" },
+                    { id: "C", text: "silsilah keluarga besar" },
+                    { id: "D", text: "peristiwa sejarah keluarga" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Perubahan cara hidup masyarakat seiring perkembangan teknologi memiliki istilah khusus dalam pelajaran IPAS.",
+                hint: "Perubahan kebiasaan dan peralatan masyarakat dari cara tradisional (obor) menjadi modern (listrik) disebut perubahan apa?"
+            },
+            {
+                id: 13,
+                type: "PG",
+                image: null,
+                text: "Dahulu, kakek harus menulis surat di atas kertas lalu mengirimkannya lewat kantor pos dan menunggu berhari-hari agar pesan sampai ke keluarga di luar pulau. Kini, Ibu cukup mengetik pesan di smartphone dan kabar langsung diterima oleh saudara dalam hitungan detik.\n\nBerdasarkan cerita tersebut, kesimpulan dampak perkembangan alat komunikasi dari surat ke smartphone adalah ....",
+                options: [
+                    { id: "A", text: "pengiriman kabar menjadi jauh lebih cepat dan mudah" },
+                    { id: "B", text: "biaya pengiriman pesan menjadi semakin mahal dan sulit" },
+                    { id: "C", text: "komunikasi jarak jauh hanya bisa dilakukan saat siang hari" },
+                    { id: "D", text: "masyarakat tidak lagi memerlukan kabar dari kerabat jauh" }
+                ],
+                correctId: "A",
+                wrongExplanation: "Kesimpulan yang kamu pilih bertentangan dengan isi cerita antara kakek dan ibu.",
+                hint: "Bandingkan waktu tunggu 'berhari-hari' pada surat dengan 'hitungan detik' pada ponsel pintar dalam bacaan!"
+            },
+            {
+                id: 14,
+                type: "PG",
+                image: null,
+                text: "Meskipun zaman sudah semakin modern dan banyak peralatan canggih, keluarga Dara tetap melestarikan tradisi berkumpul bersama dan mengenakan pakaian adat saat acara keluarga berlangsung.\n\nAlasan utama tradisi dan peninggalan budaya di lingkungan keluarga maupun masyarakat harus dijaga dan dilestarikan adalah ....",
+                options: [
+                    { id: "A", text: "agar kehidupan masyarakat tidak pernah mengalami kemajuan teknologi" },
+                    { id: "B", text: "agar nilai kebersamaan serta jati diri budaya tidak hilang ditelan zaman" },
+                    { id: "C", text: "agar semua daerah di Indonesia memiliki bahasa dan pakaian yang sama" },
+                    { id: "D", text: "agar masyarakat zaman sekarang tidak perlu belajar hal-hal yang baru" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Melestarikan budaya bukan berarti menolak kemajuan atau menyeragamkan semua daerah.",
+                hint: "Pikirkan manfaat baik dari tradisi keluarga seperti kerukunan, kebersamaan, dan menjaga identitas budaya daerah agar tidak punah."
+            },
+            {
+                id: 15,
+                type: "PG",
+                image: null,
+                text: "Perhatikan urutan tahapan siklus hidup manusia berikut ini!\nBayi → Kanak-kanak → Remaja → ( ... ) → Dewasa → Lanjut Usia\n\nTahapan siklus hidup manusia yang tepat untuk melengkapi bagian yang rumpang setelah masa remaja adalah ....",
+                options: [
+                    { id: "A", text: "balita" },
+                    { id: "B", text: "anak-anak" },
+                    { id: "C", text: "dewasa muda" },
+                    { id: "D", text: "orang tua" }
+                ],
+                correctId: "C",
+                wrongExplanation: "Balita dan anak-anak berada sebelum remaja, bukan sesudah remaja.",
+                hint: "Setelah melewati masa remaja (usia 18 tahun) dan sebelum masuk usia dewasa penuh (31 tahun), ada tahap peralihan awal masa dewasa."
+            },
+            {
+                id: 16,
+                type: "PG",
+                image: null,
+                text: "Nenek Sari berusia 72 tahun. Rambutnya sudah memutih, kulit wajah dan tangannya tampak keriput, kekuatan fisiknya mulai melemah, serta tulangnya menjadi lebih rapuh sehingga perlu berjalan dengan hati-hati.\n\nBerdasarkan ciri-ciri fisik tersebut, Nenek Sari sedang berada pada tahapan siklus hidup manusia fase ....",
+                options: [
+                    { id: "A", text: "remaja" },
+                    { id: "B", text: "dewasa muda" },
+                    { id: "C", text: "dewasa" },
+                    { id: "D", text: "lanjut usia" }
+                ],
+                correctId: "D",
+                wrongExplanation: "Usia di atas 65 tahun dengan ciri rambut beruban dan kulit keriput merupakan tahap akhir siklus hidup manusia.",
+                hint: "Perhatikan usia Nenek Sari yang sudah 72 tahun dan ciri fisiknya! Tahap paling akhir dalam urutan siklus hidup manusia disebut fase apa?"
+            },
+            {
+                id: 17,
+                type: "PG",
+                image: null,
+                text: "Kakak laki-laki Ian duduk di bangku Sekolah Menengah Pertama (SMP). Ia mulai mengalami perubahan suara dan tubuhnya bertambah tinggi dengan cepat karena telah memasuki masa remaja.\n\nRentang usia manusia yang berada pada fase remaja adalah sekitar ....",
+                options: [
+                    { id: "A", text: "0 – 2 tahun" },
+                    { id: "B", text: "3 – 10 tahun" },
+                    { id: "C", text: "11 – 18 tahun" },
+                    { id: "D", text: "19 – 30 tahun" }
+                ],
+                correctId: "C",
+                wrongExplanation: "Rentang usia yang kamu pilih adalah fase bayi, kanak-kanak, atau dewasa muda.",
+                hint: "Kamu sekarang kelas 3 SD berusia sekitar 9 tahun (fase kanak-kanak). Kakak SMP/SMA berada tepat di atas rentang usia 10 tahun!"
+            },
+            {
+                id: 18,
+                type: "PG",
+                image: null,
+                text: "Budi kini berusia 9 tahun dan duduk di kelas III sekolah dasar. Ia sudah lancar membaca buku cerita, menulis karangan pendek, berhitung, serta mampu membantu orang tua merapikan tempat tidurnya sendiri setiap pagi.\n\nBerdasarkan kemampuan dan usianya, tahap perkembangan yang sedang dijalani Budi adalah fase ....",
+                options: [
+                    { id: "A", text: "bayi" },
+                    { id: "B", text: "kanak-kanak" },
+                    { id: "C", text: "remaja" },
+                    { id: "D", text: "dewasa muda" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Usia 3 sampai 10 tahun yang duduk di bangku SD belum masuk masa remaja.",
+                hint: "Perhatikan usia Budi yaitu 9 tahun! Rentang usia 3–10 tahun termasuk ke dalam fase perkembangan apa?"
+            },
+            {
+                id: 19,
+                type: "PG",
+                image: null,
+                text: "Setiap anggota keluarga memiliki peran untuk menjaga kenyamanan bersama di rumah. Sikap peduli di rumah dapat ditunjukkan melalui tindakan nyata sesuai kemampuan kita.\n\nPerilaku di bawah ini yang menunjukkan contoh sikap peduli terhadap anggota keluarga di rumah adalah ....",
+                options: [
+                    { id: "A", text: "membiarkan mainan berserakan di ruang tamu setelah selesai bermain" },
+                    { id: "B", text: "membantu Ibu menyapu lantai rumah saat melihat Ibu kelelahan" },
+                    { id: "C", text: "menyalakan televisi dengan suara keras ketika adik sedang tidur siang" },
+                    { id: "D", text: "meminta Ibu merapikan buku pelajaran yang habis dipakai belajar" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Perilaku yang kamu pilih justru merepotkan atau mengganggu anggota keluarga lain.",
+                hint: "Carilah tindakan yang meringankan beban orang tua dan menunjukkan rasa sayang kepada anggota keluarga di rumah!"
+            },
+            {
+                id: 20,
+                type: "PG",
+                image: null,
+                text: "Pada hari Minggu pagi, keluarga Nara bekerja bakti membersihkan rumah. Ayah membersihkan selokan dan memotong rumput, Ibu mengepel lantai, sedangkan Nara dan adiknya mengelap kaca jendela serta merapikan rak buku.\n\nManfaat utama dari kegiatan kerja sama dan saling membantu antaranggota keluarga tersebut adalah ....",
+                options: [
+                    { id: "A", text: "pekerjaan rumah menjadi cepat selesai dan rumah terasa nyaman" },
+                    { id: "B", text: "setiap anggota keluarga hanya mengerjakan tugas yang paling ringan" },
+                    { id: "C", text: "orang tua tidak perlu lagi mengatur pembagian tugas di dalam rumah" },
+                    { id: "D", text: "waktu bermain anak menjadi berkurang karena membantu orang tua" }
+                ],
+                correctId: "A",
+                wrongExplanation: "Pilihan tersebut tidak menggambarkan dampak positif utama dari gotong royong di rumah.",
+                hint: "Ingat pepatah 'berat sama dipikul, ringan sama dijinjing'! Apa yang terjadi pada pekerjaan rumah jika dikerjakan bersama-sama?"
+            },
+            {
+                id: 21,
+                type: "PG",
+                image: "gambar_soal_21.png",
+                text: "Perhatikan ketiga gambar aktivitas anggota keluarga di atas! Gambar yang menunjukkan peran dan tugas utama seorang anak ditunjukkan oleh nomor ....",
+                options: [
+                    { id: "A", text: "(1)" },
+                    { id: "B", text: "(2)" },
+                    { id: "C", text: "(3)" },
+                    { id: "D", text: "(1) dan (3)" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Gambar yang kamu pilih menunjukkan aktivitas orang tua (ayah bekerja atau ibu memasak).",
+                hint: "Amati ketiga kotak gambar dengan teliti! Gambar nomor berapakah yang memperlihatkan seorang anak sedang belajar di meja?"
+            },
+            {
+                id: 22,
+                type: "PG",
+                image: null,
+                text: "Perhatikan daftar kegiatan anggota keluarga berikut ini!\n1. Bekerja mencari nafkah untuk memenuhi kebutuhan keluarga.\n2. Mengerjakan pekerjaan rumah (PR) sekolah setiap sore.\n3. Melindungi serta menjaga keamanan seluruh anggota keluarga.\n4. Bermain bersama teman sebaya di halaman rumah.\n\nBerdasarkan daftar kegiatan di atas, nomor yang menunjukkan peran dan tanggung jawab utama seorang ayah dalam keluarga adalah ....",
+                options: [
+                    { id: "A", text: "(1) dan (2)" },
+                    { id: "B", text: "(1) dan (3)" },
+                    { id: "C", text: "(2) dan (4)" },
+                    { id: "D", text: "(3) dan (4)" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Mengerjakan PR sekolah dan bermain di halaman adalah kegiatan anak, bukan tugas utama ayah.",
+                hint: "Pilih dua nomor yang menunjukkan tanggung jawab kepala keluarga dalam memenuhi kebutuhan hidup dan menjaga keamanan keluarga!"
+            },
+            {
+                id: 23,
+                type: "PG",
+                image: null,
+                text: "Beberapa jenis hewan serangga mengalami perubahan bentuk tubuh selama siklus hidupnya yang disebut metamorfosis. Metamorfosis dibagi menjadi dua jenis, yaitu metamorfosis sempurna dan metamorfosis tidak sempurna.\n\nPerbedaan mendasar antara hewan yang mengalami metamorfosis sempurna dengan metamorfosis tidak sempurna adalah ....",
+                options: [
+                    { id: "A", text: "metamorfosis sempurna selalu dimulai dari proses melahirkan anak" },
+                    { id: "B", text: "metamorfosis sempurna melewati tahapan kepompong atau fase pupa" },
+                    { id: "C", text: "metamorfosis tidak sempurna menghasilkan bentuk larva yang berbeda" },
+                    { id: "D", text: "metamorfosis tidak sempurna tidak pernah dimulai dari tahap telur" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Baik metamorfosis sempurna maupun tidak sempurna sama-sama dimulai dari bertelur.",
+                hint: "Ingat daur hidup kupu-kupu (telur - ulat - kepompong - kupu-kupu) dan belalang (telur - nimfa - belalang)! Tahap apa yang ada di kupu-kupu tetapi TIDAK ada di belalang?"
+            },
+            {
+                id: 24,
+                type: "PG",
+                image: "gambar_soal_24.png",
+                text: "Kupu-kupu pada gambar di atas mengalami metamorfosis sempurna dalam siklus hidupnya. Hewan lain yang memiliki jenis tahapan metamorfosis sama seperti kupu-kupu adalah ....",
+                options: [
+                    { id: "A", text: "belalang dan capung" },
+                    { id: "B", text: "kecoak dan jangkrik" },
+                    { id: "C", text: "nyamuk dan katak" },
+                    { id: "D", text: "ayam dan kucing" }
+                ],
+                correctId: "C",
+                wrongExplanation: "Hewan yang kamu pilih mengalami metamorfosis tidak sempurna atau tidak bermetamorfosis sama sekali.",
+                hint: "Carilah pasangan hewan yang mengalami perubahan bentuk sangat berbeda dari masa kecil (jentik/berudu) hingga menjadi hewan dewasa!"
+            },
+            {
+                id: 25,
+                type: "PG",
+                image: "gambar_soal_25.png",
+                text: "Kecoak mengalami metamorfosis tidak sempurna. Pada skema siklus hidup kecoak di atas, tahapan nimfa kecil ditunjukkan oleh nomor ....",
+                options: [
+                    { id: "A", text: "(1)" },
+                    { id: "B", text: "(2)" },
+                    { id: "C", text: "(3)" },
+                    { id: "D", text: "(1) dan (3)" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Nomor tersebut menunjukkan kapsul telur atau kecoak dewasa bersayap.",
+                hint: "Perhatikan gambar di antara telur dan kecoak dewasa bersayap! Nimfa adalah hewan muda yang bentuknya mirip induk tetapi ukurannya kecil dan belum bersayap."
+            },
+            {
+                id: 26,
+                type: "PG",
+                image: null,
+                text: "Kupu-kupu merupakan serangga yang sangat bermanfaat bagi kelestarian tanaman berbunga di kebun maupun di hutan. Keberadaan kupu-kupu membantu bunga berkembang menjadi buah dan biji.\n\nTahapan dalam siklus hidup kupu-kupu yang berperan membantu proses penyerbukan pada tanaman bunga adalah fase ....",
+                options: [
+                    { id: "A", text: "telur" },
+                    { id: "B", text: "ulat (larva)" },
+                    { id: "C", text: "kepompong (pupa)" },
+                    { id: "D", text: "kupu-kupu dewasa" }
+                ],
+                correctId: "D",
+                wrongExplanation: "Pada fase telur, ulat, dan kepompong, hewan tersebut belum memiliki sayap untuk terbang berpindah dari satu bunga ke bunga lain.",
+                hint: "Tahapan manakah yang sudah memiliki sayap indah dan suka terbang mengisap nektar dari satu bunga ke bunga lainnya?"
+            },
+            {
+                id: 27,
+                type: "PG",
+                image: null,
+                text: "Dara menanam biji kacang hijau di atas kapas basah dalam gelas plastik bening. Setelah disiram air setiap hari dan mendapat cahaya cukup, kulit biji mulai pecah dan muncul akar serta tunas batang kecil.\n\nSebutan untuk fase awal pertumbuhan tanaman yang baru tumbuh keluar dari biji tersebut adalah ....",
+                options: [
+                    { id: "A", text: "kecambah" },
+                    { id: "B", text: "bunga" },
+                    { id: "C", text: "buah" },
+                    { id: "D", text: "daun tua" }
+                ],
+                correctId: "A",
+                wrongExplanation: "Bunga dan buah muncul pada tahap akhir saat tanaman sudah tumbuh besar dan dewasa.",
+                hint: "Ingat sayuran tauge yang berasal dari biji kacang hijau! Tunas kecil yang baru pecah dan tumbuh dari biji disebut apa?"
+            },
+            {
+                id: 28,
+                type: "PG",
+                image: null,
+                text: "Tumbuhan di sekitar kita memiliki cara berkembang biak yang beragam. Sebagian besar tumbuhan mengawali siklus hidupnya dari biji, namun ada pula yang tumbuh dari batang, umbi, atau tunas daun.\n\nKelompok tumbuhan berikut ini yang mengawali siklus hidupnya dari biji adalah ....",
+                options: [
+                    { id: "A", text: "singkong, tebu, dan kentang" },
+                    { id: "B", text: "mangga, rambutan, dan jambu" },
+                    { id: "C", text: "jahe, kunyit, dan lengkuas" },
+                    { id: "D", text: "bawang merah, bawang putih, dan cocor bebek" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Kelompok tumbuhan yang kamu pilih berkembang biak melalui batang, umbi, rimpang, atau tunas daun.",
+                hint: "Bayangkan buah-buahan manis yang di bagian dalam daging buahnya terdapat biji yang bisa ditanam kembali!"
+            },
+            {
+                id: 29,
+                type: "PG",
+                image: null,
+                text: "Tanaman tomat yang dirawat dengan baik akan terus tumbuh tinggi, memiliki batang yang kokoh, daun yang rimbun, serta mulai mengeluarkan bunga berwarna kuning yang kelak berubah menjadi buah tomat.\n\nTahapan siklus hidup tumbuhan yang sudah siap berbunga dan menghasilkan buah adalah tahap ....",
+                options: [
+                    { id: "A", text: "biji" },
+                    { id: "B", text: "kecambah" },
+                    { id: "C", text: "tanaman muda" },
+                    { id: "D", text: "tanaman dewasa" }
+                ],
+                correctId: "D",
+                wrongExplanation: "Biji, kecambah, dan tanaman muda belum memiliki batang kokoh dan belum siap berbuah.",
+                hint: "Setelah melewati tahap biji, kecambah, dan tanaman muda, tanaman tumbuh tinggi dan matang memasuki fase apa sebelum berbunga?"
+            },
+            {
+                id: 30,
+                type: "PG",
+                image: null,
+                text: "Perhatikan daftar pernyataan tentang tumbuhan berikut ini!\n1. Menghasilkan oksigen yang dibutuhkan manusia dan hewan untuk bernapas.\n2. Menyebabkan pencemaran udara dan polusi di lingkungan sekitar.\n3. Menjaga lingkungan tetap sejuk serta menahan air hujan agar tidak banjir.\n\nNomor pernyataan yang menunjukkan peranan dan manfaat tumbuhan yang benar bagi lingkungan adalah ....",
+                options: [
+                    { id: "A", text: "(1) dan (2)" },
+                    { id: "B", text: "(1) dan (3)" },
+                    { id: "C", text: "(2) dan (3)" },
+                    { id: "D", text: "(1), (2), dan (3)" }
+                ],
+                correctId: "B",
+                wrongExplanation: "Tumbuhan justru membersihkan udara dan menyerap polusi, bukan menyebabkan pencemaran udara.",
+                hint: "Pilih dua pernyataan positif yang menggambarkan kebaikan tumbuhan bagi udara bersih dan pencegahan banjir!"
+            },
+            // ==================== SOAL URAIAN (31 - 35) ====================
+            {
+                id: 31,
+                type: "URAIAN",
+                image: null,
+                text: "Tuhan menganugerahkan pancaindra kepada manusia untuk mengenali keadaan lingkungan sekitar dan melindungi diri dari bahaya. Setiap organ pancaindra memiliki fungsi utama yang saling melengkapi dalam kehidupan sehari-hari.\n\nSebutkan 3 (tiga) jenis organ pancaindra manusia beserta fungsinya masing-masing dengan benar!",
+                keywords: [
+                    ["mata", "lihat", "penglihatan"],
+                    ["telinga", "dengar", "pendengaran", "bunyi", "suara"],
+                    ["hidung", "cium", "pembau", "bau", "napas"],
+                    ["lidah", "kecap", "rasa", "manis", "asin"],
+                    ["kulit", "raba", "sentuh", "panas", "dingin", "kasar", "halus"]
+                ],
+                minMatches: 3,
+                wrongExplanation: "Jawaban uraianmu belum menyebutkan 3 jenis organ pancaindra beserta fungsinya secara lengkap.",
+                hint: "Tuliskan minimal 3 dari 5 pancaindra (mata, telinga, hidung, lidah, kulit) dan jelaskan masing-masing kegunaannya (misalnya: untuk melihat, mendengar, mencium bau, mengecap rasa, atau meraba)!"
+            },
+            {
+                id: 32,
+                type: "URAIAN",
+                image: null,
+                text: "Seiring berjalannya waktu dan berkembangnya teknologi, kehidupan masyarakat dari zaman dahulu hingga zaman sekarang mengalami berbagai perubahan sosial budaya agar kebutuhan manusia terpenuhi dengan lebih mudah.\n\nTuliskan masing-masing 1 (satu) contoh perubahan sosial budaya dari masa tradisional (dahulu) ke masa modern (sekarang) pada ketiga aspek berikut!\na. Alat transportasi\nb. Alat komunikasi\nc. Tempat tinggal / lingkungan permukiman",
+                keywords: [
+                    ["transportasi", "delman", "pedati", "sepeda", "kaki", "mobil", "motor", "kereta", "pesawat"],
+                    ["komunikasi", "surat", "kentungan", "pos", "hp", "ponsel", "smartphone", "telepon"],
+                    ["rumah", "tinggal", "bambu", "kayu", "bilik", "tembok", "batu", "bata", "perumahan"]
+                ],
+                minMatches: 3,
+                wrongExplanation: "Jawabanmu belum mencakup perbandingan dahulu dan sekarang untuk ketiga aspek (transportasi, komunikasi, dan tempat tinggal).",
+                hint: "Pastikan kamu menuliskan ketiga bagian (a, b, dan c) dengan membandingkan alat/kondisi zaman dahulu dan zaman sekarang (contoh: delman menjadi mobil, surat menjadi ponsel, rumah bilik menjadi rumah tembok)!"
+            },
+            {
+                id: 33,
+                type: "URAIAN",
+                image: null,
+                text: "Di dalam sebuah rumah, setiap anggota keluarga memiliki peran, tugas, dan tanggung jawab masing-masing. Pembagian peran tersebut bertujuan menciptakan ketertiban, kenyamanan, dan keharmonisan dalam keluarga.\n\nJelaskan 3 (tiga) contoh peran atau tugas seorang ayah di dalam lingkungan keluarga!",
+                keywords: [
+                    ["nafkah", "kerja", "bekerja", "uang", "kebutuhan"],
+                    ["lindung", "aman", "keamanan", "jaga", "menjaga"],
+                    ["pimpin", "pemimpin", "teladan", "bimbing", "didik", "bantu", "perbaiki"]
+                ],
+                minMatches: 2,
+                wrongExplanation: "Penjelasan mengenai tugas utama ayah di dalam keluarga masih kurang lengkap.",
+                hint: "Tuliskan 3 peran ayah di rumah, misalnya terkait bekerja memenuhi kebutuhan keluarga, menjaga keamanan anggota keluarga, menjadi pemimpin/teladan, atau membantu memperbaiki kerusakan di rumah!"
+            },
+            {
+                id: 34,
+                type: "URAIAN",
+                image: null,
+                text: "Tidak semua hewan memiliki bentuk anak yang sama dengan induknya saat baru menetas. Beberapa jenis hewan mengalami perubahan bentuk tubuh selama masa pertumbuhannya yang disebut metamorfosis.\n\nJelaskan perbedaan antara metamorfosis sempurna dan metamorfosis tidak sempurna, lalu tuliskan masing-masing 1 (satu) contoh hewannya!",
+                keywords: [
+                    ["kepompong", "pupa", "berbeda", "drastis", "ulat", "larva"],
+                    ["nimfa", "mirip", "tidak melewati", "tanpa kepompong", "tanpa pupa"],
+                    ["kupu", "nyamuk", "katak", "lalat"],
+                    ["belalang", "kecoak", "capung", "jangkrik"]
+                ],
+                minMatches: 3,
+                wrongExplanation: "Penjelasanmu belum membandingkan keberadaan fase kepompong/pupa atau belum menyertakan contoh hewan dari kedua jenis metamorfosis.",
+                hint: "Jelaskan bahwa satu jenis melewati tahap kepompong (pupa) dan bentuknya berubah drastis, sedangkan jenis lainnya tidak melewati kepompong (melalui nimfa yang mirip induk), lalu sebutkan 1 contoh hewan untuk masing-masing!"
+            },
+            {
+                id: 35,
+                type: "URAIAN",
+                image: null,
+                text: "Tanaman tomat merupakan tumbuhan yang berkembang biak menggunakan biji. Apabila biji tomat ditanam pada tanah yang subur serta mendapat air dan cahaya matahari yang cukup, tanaman tomat akan mengalami tahapan siklus hidup secara berulang.\n\nJelaskan secara runtut 6 (enam) tahapan siklus hidup pada tanaman tomat mulai dari biji hingga menghasilkan buah!",
+                keywords: [
+                    ["biji"],
+                    ["kecambah", "tunas"],
+                    ["muda"],
+                    ["dewasa"],
+                    ["bunga", "berbunga"],
+                    ["buah", "berbuah"]
+                ],
+                minMatches: 5,
+                wrongExplanation: "Urutan 6 tahapan siklus hidup tanaman tomat belum tertulis secara lengkap dan runtut.",
+                hint: "Tuliskan 6 tahap pertumbuhan tanaman tomat secara berurutan mulai dari yang ditanam di tanah, tumbuh tunas kecil, tumbuh kecil, tumbuh besar, muncul bunga, hingga akhirnya menghasilkan buah!"
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT & CONFIGURATION
+        // =========================================================================
+        let state = {
+            studentName: "",
+            currentIndex: 0,
+            questions: [], // Will hold questions with shuffled options
+            answers: {},   // { qId: selectedOptionId or essayString }
+            fontSize: 18,
+            timerSeconds: 90 * 60,
+            timerInterval: null,
+            musicPlaying: false,
+            activityLogs: [],
+            gsheetUrl: localStorage.getItem("odb_ipas3_gsheet_url") || ""
+        };
+
+        // =========================================================================
+        // 3. HELPER FUNCTIONS: SHUFFLE, LOGGING & SPREADSHEET SYNC
+        // =========================================================================
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function logActivity(action, detail) {
+            const timestamp = new Date().toLocaleTimeString('id-ID');
+            const entry = {
+                time: timestamp,
+                student: state.studentName || "Anonim",
+                action: action,
+                detail: detail
+            };
+            state.activityLogs.unshift(entry);
+            localStorage.setItem("odb_ipas3_logs", JSON.stringify(state.activityLogs.slice(0, 200)));
+
+            // Send real-time activity to Google Spreadsheet if configured
+            if (state.gsheetUrl) {
+                fetch(state.gsheetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        type: "ACTIVITY",
+                        studentName: entry.student,
+                        action: entry.action,
+                        detail: entry.detail
+                    })
+                }).catch(err => console.warn("Sync activity failed:", err));
+            }
+        }
+
+        function sendSubmissionToSheet(payload) {
+            const syncEl = document.getElementById("sync-status");
+            if (!state.gsheetUrl) {
+                syncEl.innerHTML = "💾 Hasil tersimpan di perangkat (URL Spreadsheet belum diatur di Panel Guru).";
+                syncEl.style.color = "#636E72";
+                return;
+            }
+            syncEl.innerHTML = "⏳ Mengirim jawaban dan nilai ke Google Spreadsheet...";
+            syncEl.style.color = "#1976D2";
+
+            fetch(state.gsheetUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                syncEl.innerHTML = "✅ Berhasil! Jawaban & aktivitas kamu telah terkirim ke Spreadsheet Guru.";
+                syncEl.style.color = "#10AC84";
+            }).catch(() => {
+                syncEl.innerHTML = "⚠️ Gagal terhubung ke internet, namun data tersimpan lokal.";
+                syncEl.style.color = "#D63031";
+            });
+        }
+
+        // =========================================================================
+        // 4. VOICE INTRO (WEB SPEECH API - SESUAI INSTRUKSI SPESIFIK)
+        // =========================================================================
+        function playWelcomeVoice(studentName) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            // Teks sesuai permintaan: menyambut selamat malam kepada nama siswa, selamat berlatih mengerjakan aplikasi One Day Before PSAS Bahasa Indonesia, dengan semangat ceria.
+            const message = `Halo, selamat malam ${studentName}! Selamat berlatih mengerjakan aplikasi One Day Before PSAS Bahasa Indonesia. Tetap semangat, ceria, dan kerjakan dengan teliti ya, kamu pasti bisa!`;
+
+            const utterance = new SpeechSynthesisUtterance(message);
+            utterance.lang = 'id-ID';
+            utterance.rate = 1.02;
+            utterance.pitch = 1.25; // Nada ceria dan ramah anak
+
+            const voices = window.speechSynthesis.getVoices();
+            const idVoice = voices.find(v => v.lang.includes('id'));
+            if (idVoice) utterance.voice = idVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Preload voices
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        // =========================================================================
+        // 5. EXAM LIFECYCLE (START, FULLSCREEN, NAVIGATION, RENDER)
+        // =========================================================================
+        function prepareQuestions() {
+            // Soal TIDAK diacak (tetap urut 1 - 35), HANYA pilihan jawaban PG yang diacak
+            state.questions = QUESTIONS_DB.map(q => {
+                if (q.type === "PG") {
+                    return {
+                        ...q,
+                        shuffledOptions: shuffleArray(q.options)
+                    };
+                }
+                return { ...q };
+            });
+        }
+
+        function enterFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(() => {});
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        function startExam() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            if (!nameInput) {
+                alert("Silakan tuliskan nama lengkap kamu terlebih dahulu ya!");
+                document.getElementById("student-name").focus();
+                return;
+            }
+
+            state.studentName = nameInput;
+            state.currentIndex = 0;
+            state.answers = {};
+            state.timerSeconds = 90 * 60;
+
+            prepareQuestions();
+            enterFullscreen();
+            playWelcomeVoice(state.studentName);
+
+            // Start Backsound
+            const bgMusic = document.getElementById("bg-music");
+            bgMusic.volume = 0.25;
+            bgMusic.play().then(() => {
+                state.musicPlaying = true;
+                document.getElementById("btn-music").innerText = "🎵 Musik: ON";
+            }).catch(() => {
+                state.musicPlaying = false;
+                document.getElementById("btn-music").innerText = "🔇 Musik: OFF";
+            });
+
+            // Switch UI
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("result-screen").style.display = "none";
+            document.getElementById("quiz-screen").style.display = "block";
+            document.getElementById("display-student-name").innerText = state.studentName;
+
+            logActivity("MULAI_UJIAN", "Siswa masuk dan memulai latihan PSAS (Fullscreen)");
+            buildNavGrid();
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(state.timerInterval);
+            state.timerInterval = setInterval(() => {
+                state.timerSeconds--;
+                const mins = Math.floor(state.timerSeconds / 60);
+                const secs = state.timerSeconds % 60;
+                document.getElementById("timer-display").innerText =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (state.timerSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function toggleMusic() {
+            const bgMusic = document.getElementById("bg-music");
+            if (state.musicPlaying) {
+                bgMusic.pause();
+                state.musicPlaying = false;
+                document.getElementById("btn-music").innerText = "🔇 Musik: OFF";
+                logActivity("AUDIO", "Mematikan backsound");
+            } else {
+                bgMusic.play().catch(() => {});
+                state.musicPlaying = true;
+                document.getElementById("btn-music").innerText = "🎵 Musik: ON";
+                logActivity("AUDIO", "Menyalakan backsound");
+            }
+        }
+
+        function changeFontSize(delta) {
+            state.fontSize = Math.min(28, Math.max(14, state.fontSize + delta));
+            document.documentElement.style.setProperty('--font-size-base', state.fontSize + 'px');
+            logActivity("TAMPILAN", `Mengubah ukuran huruf soal menjadi ${state.fontSize}px`);
+        }
+
+        function toggleNav() {
+            const drawer = document.getElementById("nav-drawer");
+            drawer.classList.toggle("collapsed");
+        }
+
+        function buildNavGrid() {
+            const grid = document.getElementById("nav-grid");
+            grid.innerHTML = "";
+            state.questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "nav-item";
+                btn.id = `nav-btn-${idx}`;
+                btn.innerText = q.id;
+                btn.onclick = () => {
+                    state.currentIndex = idx;
+                    logActivity("NAVIGASI", `Melompat ke soal nomor ${q.id}`);
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateNavHighlight() {
+            state.questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+                btn.classList.remove("active", "answered");
+                if (idx === state.currentIndex) btn.classList.add("active");
+                const ans = state.answers[q.id];
+                if (ans !== undefined && ans !== null && String(ans).trim() !== "") {
+                    btn.classList.add("answered");
+                }
+            });
+        }
+
+        function renderQuestion() {
+            const q = state.questions[state.currentIndex];
+            document.getElementById("q-number-label").innerText = `Soal Nomor ${q.id} dari ${state.questions.length}`;
+            document.getElementById("q-type-label").innerText = q.type === "PG" ? "Pilihan Ganda" : "Soal Uraian";
+            document.getElementById("question-text").innerText = q.text;
+
+            // Stimulus Image: Load filename directly, large & clear, NO filename text displayed
+            const stimContainer = document.getElementById("stimulus-container");
+            const stimImg = document.getElementById("stimulus-img");
+            if (q.image) {
+                stimImg.src = q.image;
+                stimContainer.style.display = "block";
+            } else {
+                stimContainer.style.display = "none";
+                stimImg.src = "";
+            }
+
+            // Render Options or Essay
+            const optContainer = document.getElementById("options-container");
+            const essayContainer = document.getElementById("essay-container");
+
+            if (q.type === "PG") {
+                optContainer.style.display = "flex";
+                essayContainer.style.display = "none";
+                optContainer.innerHTML = "";
+
+                const displayLetters = ["A", "B", "C", "D"];
+                q.shuffledOptions.forEach((opt, i) => {
+                    const isSelected = state.answers[q.id] === opt.id;
+                    const btn = document.createElement("button");
+                    btn.className = `option-btn ${isSelected ? 'selected' : ''}`;
+                    btn.innerHTML = `
+                        <span class="option-letter">${displayLetters[i]}</span>
+                        <span>${opt.text}</span>
+                    `;
+                    btn.onclick = () => selectOption(q.id, opt.id, opt.text);
+                    optContainer.appendChild(btn);
+                });
+            } else {
+                optContainer.style.display = "none";
+                essayContainer.style.display = "block";
+                document.getElementById("essay-input").value = state.answers[q.id] || "";
+            }
+
+            // Footer Buttons
+            document.getElementById("btn-prev").style.visibility = state.currentIndex === 0 ? "hidden" : "visible";
+            if (state.currentIndex === state.questions.length - 1) {
+                document.getElementById("btn-next").style.display = "none";
+                document.getElementById("btn-finish").style.display = "inline-flex";
+            } else {
+                document.getElementById("btn-next").style.display = "inline-flex";
+                document.getElementById("btn-finish").style.display = "none";
+            }
+
+            updateNavHighlight();
+        }
+
+        function selectOption(qId, optionOriginalId, optionText) {
+            state.answers[qId] = optionOriginalId;
+            logActivity("JAWAB_PG", `Soal No.${qId} memilih opsi (${optionOriginalId}): ${optionText}`);
+            renderQuestion();
+        }
+
+        function saveEssayAnswer() {
+            const q = state.questions[state.currentIndex];
+            const val = document.getElementById("essay-input").value;
+            state.answers[q.id] = val;
+            updateNavHighlight();
+        }
+
+        function prevQuestion() {
+            if (state.currentIndex > 0) {
+                const currentQ = state.questions[state.currentIndex];
+                if (currentQ.type === "URAIAN") {
+                    logActivity("JAWAB_URAIAN", `Soal No.${currentQ.id}: ${state.answers[currentQ.id] || "(kosong)"}`);
+                }
+                state.currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (state.currentIndex < state.questions.length - 1) {
+                const currentQ = state.questions[state.currentIndex];
+                if (currentQ.type === "URAIAN") {
+                    logActivity("JAWAB_URAIAN", `Soal No.${currentQ.id}: ${state.answers[currentQ.id] || "(kosong)"}`);
+                }
+                state.currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        // =========================================================================
+        // 6. GRADING, REMEDIATION HINTS (WITHOUT ANSWER KEY) & CERTIFICATE
+        // =========================================================================
+        function evaluateEssayScore(q, userText) {
+            if (!userText || userText.trim().length < 5) return 0;
+            const lower = userText.toLowerCase();
+            let matchedGroups = 0;
+
+            q.keywords.forEach(group => {
+                const found = group.some(kw => lower.includes(kw));
+                if (found) matchedGroups++;
+            });
+
+            if (matchedGroups >= q.minMatches) return 4;
+            if (matchedGroups === q.minMatches - 1 && matchedGroups > 0) return 3;
+            if (matchedGroups > 0) return 2;
+            return 1;
+        }
+
+        function submitExam(isTimeout = false) {
+            const unansweredCount = state.questions.filter(q => {
+                const a = state.answers[q.id];
+                return a === undefined || a === null || String(a).trim() === "";
+            }).length;
+
+            if (!isTimeout && unansweredCount > 0) {
+                const ok = confirm(`Masih ada ${unansweredCount} soal yang belum kamu jawab. Yakin ingin menyelesaikan latihan sekarang?`);
+                if (!ok) return;
+            }
+
+            clearInterval(state.timerInterval);
+
+            // Calculate Scores (Pedoman Penskoran: PG = 30 x 1 = 30, Uraian = 5 x 4 = 20, Total = 50 x 2 = 100)
+            let pgScore = 0;
+            let essayScore = 0;
+            let wrongItems = [];
+
+            state.questions.forEach(q => {
+                const userAns = state.answers[q.id];
+                if (q.type === "PG") {
+                    if (userAns === q.correctId) {
+                        pgScore += 1;
+                    } else {
+                        wrongItems.push(q);
+                    }
+                } else {
+                    const pts = evaluateEssayScore(q, userAns);
+                    essayScore += pts;
+                    if (pts < 4) {
+                        wrongItems.push(q);
+                    }
+                }
+            });
+
+            const finalScore = (pgScore + essayScore) * 2;
+            const passed = finalScore >= 90;
+
+            logActivity("SELESAI_UJIAN", `Skor Akhir: ${finalScore} (${passed ? "LULUS" : "MENGULANG"})`);
+
+            // Send full report to Google Spreadsheet
+            sendSubmissionToSheet({
+                type: "SUBMISSION",
+                studentName: state.studentName,
+                pgScore: pgScore,
+                essayScore: essayScore,
+                finalScore: finalScore,
+                status: passed ? "LULUS (>=90)" : "BELUM TUNTAS (<90)",
+                wrongNumbers: wrongItems.map(w => w.id).join(", "),
+                answers: state.answers
+            });
+
+            // Render Result Screen
+            document.getElementById("quiz-screen").style.display = "none";
+            document.getElementById("result-screen").style.display = "block";
+
+            const banner = document.getElementById("score-banner");
+            banner.className = `score-banner ${passed ? "passed" : "failed"}`;
+            document.getElementById("final-score-text").innerText = finalScore;
+            document.getElementById("final-score-text").style.color = passed ? "#10AC84" : "#EE5253";
+
+            if (passed) {
+                document.getElementById("result-headline").innerText = `🎉 Selamat ${state.studentName}, Kamu Lulus!`;
+                document.getElementById("result-subtext").innerText =
+                    `Hebat sekali! Nilai kamu ${finalScore} dan telah melampaui target kelulusan (90). Kamu berhak mengunduh Sertifikat Kelulusan di bawah ini.`;
+                document.getElementById("passed-section").style.display = "block";
+                document.getElementById("failed-section").style.display = "none";
+
+                // Populate Certificate
+                document.getElementById("cert-student-name").innerText = state.studentName;
+                document.getElementById("cert-score-val").innerText = `${finalScore} / 100`;
+                document.getElementById("cert-date").innerText = new Date().toLocaleDateString('id-ID', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+            } else {
+                document.getElementById("result-headline").innerText = `💪 Tetap Semangat, ${state.studentName}!`;
+                document.getElementById("result-subtext").innerText =
+                    `Nilai kamu ${finalScore} (Target kelulusan adalah 90). Yuk pelajari petunjuk pada nomor soal yang masih keliru berikut, lalu ulangi latihannya!`;
+                document.getElementById("passed-section").style.display = "none";
+                document.getElementById("failed-section").style.display = "block";
+
+                renderRemediationHints(wrongItems);
+            }
+        }
+
+        function renderRemediationHints(wrongItems) {
+            const container = document.getElementById("hint-container");
+            container.innerHTML = "";
+
+            if (wrongItems.length === 0) {
+                container.innerHTML = "<p>Semua soal sudah dijawab dengan sangat baik!</p>";
+                return;
+            }
+
+            wrongItems.forEach(item => {
+                const userAns = state.answers[item.id];
+                const statusInfo = !userAns || String(userAns).trim() === ""
+                    ? "Kamu belum mengisi jawaban pada nomor ini."
+                    : item.wrongExplanation;
+
+                const card = document.createElement("div");
+                card.className = "hint-card";
+                // PENTING: Hanya tampilkan nomor soal, penjelasan kesalahan, dan petunjuk (TANPA kunci jawaban)
+                card.innerHTML = `
+                    <h4>❌ Soal Nomor ${item.id} (${item.type === 'PG' ? 'Pilihan Ganda' : 'Uraian'})</h4>
+                    <p><strong>Evaluasi Kesalahan:</strong> ${statusInfo}</p>
+                    <p style="margin-top:4px; color:#0984E3;"><strong>💡 Petunjuk Belajar:</strong> ${item.hint}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function showRemedialReview() {
+            const failedSec = document.getElementById("failed-section");
+            const wrongItems = state.questions.filter(q => {
+                if (q.type === "PG") return state.answers[q.id] !== q.correctId;
+                return evaluateEssayScore(q, state.answers[q.id]) < 4;
+            });
+
+            if (wrongItems.length === 0) {
+                alert("Keren! Nilai kamu 100 sempurna, tidak ada soal yang salah untuk diperbaiki.");
+                return;
+            }
+
+            renderRemediationHints(wrongItems);
+            failedSec.style.display = "block";
+            failedSec.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function retryExam() {
+            logActivity("MENGULANG_UJIAN", "Siswa memulai percobaan ulang latihan");
+            document.getElementById("result-screen").style.display = "none";
+            document.getElementById("login-screen").style.display = "block";
+            document.getElementById("student-name").value = state.studentName;
+        }
+
+        function downloadCertificate() {
+            const certBox = document.getElementById("certificate-box");
+            logActivity("DOWNLOAD_SERTIFIKAT", `Siswa ${state.studentName} mengunduh sertifikat`);
+            html2canvas(certBox, { scale: 2 }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = `Sertifikat_ODB_IPAS3_${state.studentName.replace(/\s+/g, '_')}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        // =========================================================================
+        // 7. HIDDEN TEACHER / ADMIN PANEL (KLIK IKON BINTANG 3X DI HALAMAN LOGIN)
+        // =========================================================================
+        let secretClicks = 0;
+        document.getElementById("secret-trigger").addEventListener("click", () => {
+            secretClicks++;
+            if (secretClicks >= 3) {
+                secretClicks = 0;
+                openAdminModal();
+            }
+            setTimeout(() => { secretClicks = 0; }, 1500);
+        });
+
+        function openAdminModal() {
+            document.getElementById("gsheet-url-input").value = state.gsheetUrl;
+            renderAdminAssetPreview();
+            renderAdminLogs();
+            document.getElementById("admin-modal").style.display = "flex";
+        }
+
+        function closeAdminModal() {
+            document.getElementById("admin-modal").style.display = "none";
+        }
+
+        function saveSheetUrl() {
+            const url = document.getElementById("gsheet-url-input").value.trim();
+            state.gsheetUrl = url;
+            localStorage.setItem("odb_ipas3_gsheet_url", url);
+            alert("✅ URL Google Spreadsheet berhasil disimpan!");
+        }
+
+        function renderAdminAssetPreview() {
+            const container = document.getElementById("admin-image-preview");
+            container.innerHTML = "";
+            const imageQuestions = QUESTIONS_DB.filter(q => q.image);
+
+            imageQuestions.forEach(q => {
+                const div = document.createElement("div");
+                div.className = "preview-item";
+                div.innerHTML = `
+                    <img src="${q.image}" alt="Preview Soal ${q.id}" onerror="this.style.border='2px dashed #FF6B6B';">
+                    <div style="font-weight:800; font-size:0.85rem;">Soal Nomor ${q.id}</div>
+                    <div style="font-family:monospace; font-size:0.8rem; color:#1976D2;">${q.image}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderAdminLogs() {
+            const tbody = document.getElementById("admin-log-tbody");
+            const savedLogs = JSON.parse(localStorage.getItem("odb_ipas3_logs") || "[]");
+            tbody.innerHTML = "";
+            savedLogs.forEach(l => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td>${l.time}</td><td>${l.student}</td><td><strong>${l.action}</strong></td><td>${l.detail}</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportLogsCSV() {
+            const savedLogs = JSON.parse(localStorage.getItem("odb_ipas3_logs") || "[]");
+            let csv = "Waktu,Nama Siswa,Aktivitas,Detail\n";
+            savedLogs.forEach(l => {
+                csv += `"${l.time}","${l.student}","${l.action}","${l.detail.replace(/"/g, '""')}"\n`;
+            });
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Log_Aktivitas_ODB_IPAS3.csv";
+            a.click();
+        }
+    </script>
+</body>
+</html>
